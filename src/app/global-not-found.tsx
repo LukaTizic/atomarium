@@ -22,10 +22,10 @@ export default function GlobalNotFound() {
             There are 118 known elements, and this address doesn&rsquo;t match any of them.
           </p>
           <p className="mt-8 flex gap-3">
-            <Link href="/#table" className="rounded-full bg-paper px-5 py-2.5 font-semibold text-ground hover:bg-white">
+            <Link href="/table#table" className="rounded-full bg-paper px-5 py-2.5 font-semibold text-ground hover:bg-white">
               Open the periodic table
             </Link>
-            <Link href="/sr#table" lang="sr" className="rounded-full px-5 py-2.5 text-paper ring-1 ring-line hover:ring-line-strong">
+            <Link href="/sr/table#table" lang="sr" className="rounded-full px-5 py-2.5 text-paper ring-1 ring-line hover:ring-line-strong">
               Periodni sistem na srpskom
             </Link>
           </p>

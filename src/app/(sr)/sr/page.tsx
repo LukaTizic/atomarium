@@ -1,7 +1,7 @@
-import { HomeView, homeMetadata } from "@/views/HomeView";
+import { LandingView, landingMetadata } from "@/views/LandingView";
 
-export const metadata = homeMetadata("sr");
+export const metadata = landingMetadata("sr");
 
 export default function Page() {
-  return <HomeView lang="sr" />;
+  return <LandingView lang="sr" />;
 }

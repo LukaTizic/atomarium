@@ -12,7 +12,7 @@ export function NotFoundView({ lang }: { lang: Lang }) {
       </h1>
       <p className="mt-5 max-w-[52ch] font-serif text-lg leading-relaxed text-muted">{t.body}</p>
       <Link
-        href={`${localPath(lang, "/")}#table`}
+        href={`${localPath(lang, "/table")}#table`}
         className="mt-8 inline-block rounded-full bg-paper px-5 py-2.5 font-semibold text-ground hover:bg-white"
       >
         {t.cta}

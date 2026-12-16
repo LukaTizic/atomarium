@@ -3,6 +3,7 @@ import "@fontsource-variable/archivo/wdth.css";
 import "@fontsource-variable/source-serif-4/opsz.css";
 import "@/app/globals.css";
 import Link from "next/link";
+import { SocialList } from "@/components/ChannelSection";
 import { LanguageSwitch } from "@/components/LanguageSwitch";
 import { RandomElementLink } from "@/components/RandomElementLink";
 import { type Lang, LOCALE, localPath } from "@/i18n/config";
@@ -42,16 +43,16 @@ export function SiteShell({ lang, children }: { lang: Lang; children: React.Reac
             </span>
           </Link>
           <nav className="flex items-center gap-4 text-sm whitespace-nowrap text-muted sm:gap-5">
-            <Link href={`${localPath(lang, "/")}#table`} className="hidden hover:text-paper md:inline">
+            <Link href={localPath(lang, "/table")} className="hover:text-paper">
               {t.nav.table}
             </Link>
-            <Link href={`${localPath(lang, "/")}#stability`} className="hidden hover:text-paper sm:inline">
-              {t.nav.radioactivity}
-            </Link>
-            <Link href={`${localPath(lang, "/")}#videos`} className="hidden hover:text-paper sm:inline">
+            <Link href={`${localPath(lang, "/")}#videos`} className="hidden hover:text-paper md:inline">
               {t.nav.videos}
             </Link>
-            <RandomElementLink lang={lang} label={t.nav.random} className="hover:text-paper" />
+            <Link href={`${localPath(lang, "/")}#work`} className="hidden hover:text-paper lg:inline">
+              {t.nav.work}
+            </Link>
+            <RandomElementLink lang={lang} label={t.nav.random} className="hidden hover:text-paper sm:inline" />
             <LanguageSwitch lang={lang} label={t.nav.switchLabel} aria={t.nav.switchAria} />
           </nav>
         </header>
@@ -72,15 +73,7 @@ export function SiteShell({ lang, children }: { lang: Lang; children: React.Reac
             </p>
             <div className="space-y-2 md:text-right">
               <p>
-                {t.footer.follow}{" "}
-                {SITE.channel.links.map((link, i) => (
-                  <span key={link.id}>
-                    {i > 0 && " · "}
-                    <a className="text-muted hover:text-paper" href={link.url} rel="me">
-                      {link.label}
-                    </a>
-                  </span>
-                ))}
+                {t.footer.follow} <SocialList lang={lang} className="text-muted hover:text-paper" />
               </p>
               <p>
                 {t.footer.builtBy}{" "}

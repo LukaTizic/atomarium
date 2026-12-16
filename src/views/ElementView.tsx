@@ -71,7 +71,7 @@ export function ElementView({ slug, lang }: { slug: string; lang: Lang }) {
   return (
     <article className="mx-auto w-full max-w-[1320px] px-4 sm:px-6 lg:px-8">
       <nav aria-label={t.element.navAria} className="mt-8 flex items-center justify-between gap-4 text-sm">
-        <Link href={`${localPath(lang, "/")}#table`} className="flex items-center gap-1.5 text-muted hover:text-paper">
+        <Link href={`${localPath(lang, "/table")}#table`} className="flex items-center gap-1.5 text-muted hover:text-paper">
           <Chevron dir="left" />
           {t.element.back}
         </Link>

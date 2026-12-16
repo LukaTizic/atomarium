@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Atom } from "@/components/Atom";
-import { ChannelJsonLd, ChannelSection, ChannelStrip } from "@/components/ChannelSection";
+import { ChannelStrip } from "@/components/ChannelSection";
 import { PeriodicTable } from "@/components/PeriodicTable";
 import { StabilityChart } from "@/components/StabilityChart";
 import { DECAY_COPY, type DecayMode } from "@/data/nuclear";
@@ -9,16 +9,18 @@ import { type Lang, localPath } from "@/i18n/config";
 import { ui } from "@/i18n/ui";
 import { stabilityPoints, tileData } from "@/lib/views";
 
-export function homeMetadata(lang: Lang): Metadata {
+export function tableMetadata(lang: Lang): Metadata {
   return {
+    title: ui(lang).nav.table,
     alternates: {
-      canonical: localPath(lang, "/"),
-      languages: { en: "/", sr: "/sr", "x-default": "/" },
+      canonical: localPath(lang, "/table"),
+      languages: { en: "/table", sr: "/sr/table", "x-default": "/table" },
     },
   };
 }
 
-export function HomeView({ lang }: { lang: Lang }) {
+/** The interactive periodic table, with the atom and radioactivity explainers below it. */
+export function TableView({ lang }: { lang: Lang }) {
   const t = ui(lang);
   const tiles = tileData(lang);
   const points = stabilityPoints(lang);
@@ -101,9 +103,6 @@ export function HomeView({ lang }: { lang: Lang }) {
           {t.home.seeItAfter}
         </p>
       </section>
-
-      <ChannelSection lang={lang} />
-      <ChannelJsonLd />
     </div>
   );
 }

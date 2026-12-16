@@ -1,19 +1,30 @@
-import type { Lang } from "@/i18n/config";
+import Link from "next/link";
+import { type Lang, LOCALE, localPath } from "@/i18n/config";
 import { ui } from "@/i18n/ui";
 import { SITE } from "@/lib/site";
 
-/** Home page block for the Atomarium video channel: where to watch, and how to work with us. */
+/** Where the "Work with us" buttons send people: email when set, otherwise an Instagram DM. */
+export function contactLink(lang: Lang): { href: string; label: string } {
+  const t = ui(lang).channel;
+  const { contactEmail, instagramDm } = SITE.channel;
+  return contactEmail
+    ? { href: `mailto:${contactEmail}`, label: t.workEmail }
+    : { href: instagramDm, label: t.workDm };
+}
+
+/** Home page block for the Atomarium video channel: where to watch. */
 export function ChannelSection({ lang }: { lang: Lang }) {
   const t = ui(lang).channel;
-  const { handle, links, contactEmail, instagramDm } = SITE.channel;
-  const contactHref = contactEmail ? `mailto:${contactEmail}` : instagramDm;
+  const { handle, links } = SITE.channel;
 
   return (
-    <section id="videos" className="mt-28 scroll-mt-6 border-t border-line pt-14">
+    <section id="videos" aria-labelledby="videos-title" className="mt-28 scroll-mt-6 border-t border-line pt-14">
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-end lg:gap-16">
         <div>
-          <p className="text-sm font-semibold tracking-[0.14em] text-electron uppercase">{t.eyebrow}</p>
-          <h2 className="stretch-semi mt-3 text-[clamp(1.8rem,3.2vw,2.6rem)] leading-tight font-[760] tracking-tight text-balance">
+          <h2
+            id="videos-title"
+            className="stretch-semi text-[clamp(1.8rem,3.2vw,2.6rem)] leading-tight font-[760] tracking-tight text-balance"
+          >
             {t.title}
           </h2>
           <p className="mt-4 max-w-[52ch] font-serif text-[1.08rem] leading-relaxed text-muted">{t.intro}</p>
@@ -25,41 +36,20 @@ export function ChannelSection({ lang }: { lang: Lang }) {
                 href={link.url}
                 rel="me"
                 aria-label={t.watchOn(link.label)}
-                className="group flex items-center justify-between gap-4 rounded-xl bg-panel px-5 py-4 ring-1 ring-line transition-shadow hover:ring-line-strong"
+                className="flex items-baseline justify-between gap-4 rounded-xl bg-panel px-5 py-4 ring-1 ring-line transition-shadow hover:ring-line-strong"
               >
-                <span>
-                  <span className="block text-lg font-semibold">{link.label}</span>
-                  <span className="block text-sm text-faint">{handle}</span>
-                </span>
-                <span
-                  aria-hidden="true"
-                  className="text-xl text-muted transition-transform group-hover:translate-x-0.5 group-hover:text-paper"
-                >
-                  →
-                </span>
+                <span className="text-lg font-semibold">{link.label}</span>
+                <span className="text-sm text-faint">{handle}</span>
               </a>
             </li>
           ))}
         </ul>
       </div>
-
-      <div className="mt-12 grid gap-5 rounded-2xl bg-ground-deep p-6 ring-1 ring-line sm:p-8 md:grid-cols-[1fr_auto] md:items-center md:gap-10">
-        <div>
-          <h3 className="text-lg font-semibold">{t.workTitle}</h3>
-          <p className="mt-2 max-w-[62ch] font-serif leading-relaxed text-muted">{t.workBody}</p>
-        </div>
-        <a
-          href={contactHref}
-          className="justify-self-start rounded-full bg-paper px-5 py-2.5 font-semibold whitespace-nowrap text-ground transition-colors hover:bg-electron"
-        >
-          {contactEmail ? t.workEmail : t.workDm}
-        </a>
-      </div>
     </section>
   );
 }
 
-/** One-line pointer to the channel, shown under the home page intro. */
+/** One-line pointer to the channel, shown under the periodic table intro. */
 export function ChannelStrip({ lang }: { lang: Lang }) {
   const t = ui(lang).channel;
   return (
@@ -67,11 +57,34 @@ export function ChannelStrip({ lang }: { lang: Lang }) {
       <span className="size-2 shrink-0 rounded-full bg-decay" aria-hidden="true" />
       <span>
         {t.strip(SITE.channel.handle)}{" "}
-        <a href="#videos" className="text-paper underline decoration-line-strong underline-offset-4 hover:decoration-paper">
+        <Link
+          href={`${localPath(lang, "/")}#videos`}
+          className="text-paper underline decoration-line-strong underline-offset-4 hover:decoration-paper"
+        >
           {t.stripCta}
-        </a>
+        </Link>
       </span>
     </p>
+  );
+}
+
+/** "Instagram, YouTube and TikTok" as links, joined the way the language joins lists. */
+export function SocialList({ lang, className }: { lang: Lang; className?: string }) {
+  const { links } = SITE.channel;
+  const parts = new Intl.ListFormat(LOCALE[lang], { type: "conjunction" }).formatToParts(links.map((l) => l.label));
+  let i = 0;
+  return (
+    <>
+      {parts.map((part, k) => {
+        if (part.type === "literal") return <span key={k}>{part.value}</span>;
+        const link = links[i++];
+        return (
+          <a key={k} className={className} href={link.url} rel="me">
+            {link.label}
+          </a>
+        );
+      })}
+    </>
   );
 }
 
@@ -84,5 +97,10 @@ export function ChannelJsonLd() {
     url: SITE.url,
     sameAs: SITE.channel.links.map((l) => l.url),
   };
-  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />;
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }}
+    />
+  );
 }

@@ -14,5 +14,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
       { url: languages.sr, priority, alternates: { languages } },
     ];
   };
-  return [...pages("", 1), ...ELEMENTS.flatMap((e) => pages(`/element/${e.slug}`, 0.7))];
+  return [...pages("", 1), ...pages("/table", 0.9), ...ELEMENTS.flatMap((e) => pages(`/element/${e.slug}`, 0.7))];
 }

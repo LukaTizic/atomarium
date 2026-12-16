@@ -6,17 +6,18 @@ import type { Lang } from "@/i18n/config";
  */
 const en = {
   meta: {
-    title: "Atomarium: the periodic table, atom by atom",
+    title: "Atomarium: the universe, explained in a minute",
     description:
-      "An interactive periodic table. Open any of the 118 elements to see its protons, neutrons and electrons, what it's used for, and why some atoms are radioactive.",
+      "Short science videos about atoms, space and how things are made, and an interactive periodic table where every one of the 118 elements opens into a moving atom.",
     ogTagline: "Atomarium: the periodic table, atom by atom",
   },
   nav: {
     skip: "Skip to content",
     home: "Atomarium home",
-    table: "Table",
+    table: "Periodic table",
     radioactivity: "Radioactivity",
     videos: "Videos",
+    work: "Work with us",
     random: "Random element",
     switchLabel: "Srpski",
     switchAria: "Prikaži na srpskom",
@@ -30,18 +31,45 @@ const en = {
     follow: "Follow Atomarium on",
   },
   channel: {
-    eyebrow: "Atomarium on video",
     title: "A new science short every day",
     intro:
       "Atoms, space and how things are made, each explained in under a minute. Same elements, same curiosity, just in motion. Follow along wherever you watch.",
     watchOn: (platform: string) => `Watch Atomarium on ${platform}`,
     strip: (handle: string) => `New science shorts every day on ${handle}.`,
     stripCta: "Watch them",
-    workTitle: "Work with us",
-    workBody:
-      "Brands, schools, museums and fellow creators: if you'd like to sponsor an episode or make something together, send us a message.",
     workDm: "Message us on Instagram",
     workEmail: "Email us",
+  },
+  landing: {
+    h1: "The universe, explained in a minute.",
+    intro:
+      "Atomarium makes short science videos about atoms, space and how things are made, and an interactive periodic table where you can open every element down to the last electron.",
+    ctaExplore: "Explore every atom",
+    ctaWatch: "Watch the videos",
+    featured: (name: string, counts: string) => `Episode 1: ${name}. ${counts}.`,
+    featuredLink: "Open the element",
+    tableTitle: "All 118 elements, from the inside",
+    tableBody:
+      "Pick any element and it turns into a moving atom: its protons, neutrons and electrons, what people use it for, and whether its nucleus is stable or slowly falling apart. In English and Serbian.",
+    tableCta: "Open the periodic table",
+    mosaicAria: "Open the interactive periodic table",
+    workTitle: "Work with Atomarium",
+    workIntro:
+      "We make science easy to watch. If you want to reach curious people, or help them learn something, here is how we can work together.",
+    offers: [
+      {
+        term: "Sponsored episodes",
+        body: "Your product or service in one of our shorts, clearly labelled and told in the same plain, accurate style as every other episode.",
+      },
+      {
+        term: "Explainers on request",
+        body: "A short made around your topic: a material you work with, a process you run, or a question your customers keep asking.",
+      },
+      {
+        term: "Schools, museums and science centres",
+        body: "The periodic table is free to use in class, and we can make videos for a lesson or an exhibition.",
+      },
+    ],
   },
   home: {
     h1: "Every element, down to the last electron.",
@@ -209,17 +237,18 @@ export type UI = typeof en;
 
 const sr: UI = {
   meta: {
-    title: "Atomarium: periodni sistem, atom po atom",
+    title: "Atomarium: svemir, objašnjen za minut",
     description:
-      "Interaktivni periodni sistem. Otvorite bilo koji od 118 elemenata i pogledajte njegove protone, neutrone i elektrone, za šta se koristi i zašto su neki atomi radioaktivni.",
+      "Kratki video snimci o atomima, svemiru i tome kako nastaju stvari oko nas, i interaktivni periodni sistem u kome se svaki od 118 elemenata otvara u atom u pokretu.",
     ogTagline: "Atomarium: periodni sistem, atom po atom",
   },
   nav: {
     skip: "Preskoči na sadržaj",
     home: "Atomarium, početna",
-    table: "Tabela",
+    table: "Periodni sistem",
     radioactivity: "Radioaktivnost",
     videos: "Video",
+    work: "Saradnja",
     random: "Nasumičan element",
     switchLabel: "English",
     switchAria: "View in English",
@@ -230,21 +259,48 @@ const sr: UI = {
     dataBefore: "Podaci o elementima:",
     dataAfter: "(CC BY-SA 3.0). Vremena poluraspada su zaokružena; vrednosti za superteške elemente su približne.",
     builtBy: "Napravio",
-    follow: "Pratite Atomarium:",
+    follow: "Pratite Atomarium na mrežama",
   },
   channel: {
-    eyebrow: "Atomarium u videu",
     title: "Svakog dana novi kratki video o nauci",
     intro:
       "Atomi, svemir i kako nastaju stvari oko nas, svaka tema objašnjena za manje od minut. Isti elementi, ista radoznalost, samo u pokretu. Pratite nas tamo gde gledate.",
     watchOn: (platform: string) => `Gledajte Atomarium na mreži ${platform}`,
     strip: (handle: string) => `Svakog dana novi kratki videi o nauci na ${handle}.`,
     stripCta: "Pogledajte",
-    workTitle: "Sarađujte sa nama",
-    workBody:
-      "Brendovi, škole, muzeji i drugi kreatori: ako želite da sponzorišete epizodu ili da napravimo nešto zajedno, pošaljite nam poruku.",
     workDm: "Pišite nam na Instagramu",
     workEmail: "Pošaljite nam mejl",
+  },
+  landing: {
+    h1: "Svemir, objašnjen za minut.",
+    intro:
+      "Atomarium pravi kratke video snimke o atomima, svemiru i tome kako nastaju stvari oko nas, kao i interaktivni periodni sistem u kome možete otvoriti svaki element, do poslednjeg elektrona.",
+    ctaExplore: "Istražite svaki atom",
+    ctaWatch: "Pogledajte snimke",
+    featured: (name: string, counts: string) => `Prva epizoda: ${name}. ${counts}.`,
+    featuredLink: "Otvori element",
+    tableTitle: "Svih 118 elemenata, iznutra",
+    tableBody:
+      "Izaberite bilo koji element i on postaje atom u pokretu: njegovi protoni, neutroni i elektroni, za šta se koristi i da li je njegovo jezgro stabilno ili se polako raspada. Na srpskom i engleskom.",
+    tableCta: "Otvori periodni sistem",
+    mosaicAria: "Otvori interaktivni periodni sistem",
+    workTitle: "Sarađujte sa Atomariumom",
+    workIntro:
+      "Nauku činimo lakom za gledanje. Ako želite da dođete do radoznalih ljudi ili da im pomognete da nešto nauče, evo kako možemo da sarađujemo.",
+    offers: [
+      {
+        term: "Sponzorisane epizode",
+        body: "Vaš proizvod ili usluga u jednom od naših kratkih snimaka, jasno označeno i ispričano istim jednostavnim i tačnim stilom kao svaka druga epizoda.",
+      },
+      {
+        term: "Snimci po narudžbini",
+        body: "Kratak snimak o vašoj temi: materijalu sa kojim radite, procesu koji vodite ili pitanju koje vaši kupci stalno postavljaju.",
+      },
+      {
+        term: "Škole, muzeji i naučni centri",
+        body: "Periodni sistem je besplatan za korišćenje na času, a možemo napraviti i snimke za čas ili izložbu.",
+      },
+    ],
   },
   home: {
     h1: "Svaki element, do poslednjeg elektrona.",

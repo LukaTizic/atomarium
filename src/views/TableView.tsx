@@ -29,12 +29,15 @@ export function TableView({ lang }: { lang: Lang }) {
   return (
     <div className="mx-auto w-full max-w-[1320px] px-4 sm:px-6 lg:px-8">
       {/* Hero: the table is the hero. */}
-      <section className="grid grid-cols-1 gap-5 pt-10 pb-7 sm:pt-14 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:items-end lg:gap-14">
-        <h1 className="stretch-wide max-w-[18ch] text-[clamp(2.3rem,4.6vw,4.1rem)] leading-[0.98] font-[800] tracking-[-0.02em] text-balance">
+      {/* On large screens the intro stays short, so the whole table fits on screen without scrolling. */}
+      <section className="grid grid-cols-1 gap-5 pt-10 pb-7 sm:pt-14 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-end lg:gap-12 lg:pt-6 lg:pb-5">
+        <h1 className="stretch-wide max-w-[18ch] text-[clamp(2.3rem,4.6vw,4.1rem)] leading-[0.98] font-[800] tracking-[-0.02em] text-balance lg:max-w-[20ch] lg:text-[clamp(1.8rem,2.5vw,2.5rem)]">
           {t.home.h1}
         </h1>
         <div className="lg:pb-1">
-          <p className="max-w-[48ch] font-serif text-[1.1rem] leading-relaxed text-muted">{t.home.intro}</p>
+          <p className="max-w-[48ch] font-serif text-[1.1rem] leading-relaxed text-muted lg:max-w-[80ch] lg:text-base">
+            {t.home.intro}
+          </p>
           <ChannelStrip lang={lang} />
         </div>
       </section>

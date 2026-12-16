@@ -46,7 +46,8 @@ const en = {
       "Atomarium makes short science videos about atoms, space and how things are made, and an interactive periodic table where you can open every element down to the last electron.",
     ctaExplore: "Explore every atom",
     ctaWatch: "Watch the videos",
-    featured: (name: string, counts: string) => `Episode 1: ${name}. ${counts}.`,
+    featured: (name: string, counts: string) =>
+      `Where it all started: ${name.toLowerCase()}, the element from our first episode. ${counts}.`,
     featuredLink: "Open the element",
     tableTitle: "All 118 elements, from the inside",
     tableBody:
@@ -277,7 +278,8 @@ const sr: UI = {
       "Atomarium pravi kratke video snimke o atomima, svemiru i tome kako nastaju stvari oko nas, kao i interaktivni periodni sistem u kome možete otvoriti svaki element, do poslednjeg elektrona.",
     ctaExplore: "Istražite svaki atom",
     ctaWatch: "Pogledajte snimke",
-    featured: (name: string, counts: string) => `Prva epizoda: ${name}. ${counts}.`,
+    featured: (name: string, counts: string) =>
+      `Ovde je sve počelo: ${name.toLowerCase()}, element iz naše prve epizode. ${counts}.`,
     featuredLink: "Otvori element",
     tableTitle: "Svih 118 elemenata, iznutra",
     tableBody:

@@ -318,7 +318,7 @@ export function PeriodicTable({ elements, lang }: { elements: TileElement[]; lan
       {/* Table */}
       <div className="table-scroller -mx-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0" id="table">
         <div
-          className="grid min-w-[780px] gap-[3px] lg:min-w-0"
+          className="periodic-grid @container grid min-w-[780px] gap-[3px] lg:mx-auto lg:min-w-0"
           style={{
             gridTemplateColumns: "repeat(18, minmax(0, 1fr))",
             gridTemplateRows: "repeat(7, auto) 14px repeat(2, auto)",
@@ -351,7 +351,7 @@ export function PeriodicTable({ elements, lang }: { elements: TileElement[]; lan
                   setFocusIndex(i);
                 }}
                 onKeyDown={(ev) => onTileKey(ev, i)}
-                className="tile-enter group relative flex aspect-[1/1.04] flex-col justify-between rounded-[5px] p-[5px] outline-offset-1 transition-[opacity,background-color,transform] duration-200 hover:z-10 hover:scale-[1.12] focus-visible:z-10 focus-visible:scale-[1.12]"
+                className="tile-enter group relative flex aspect-[1/1.04] flex-col justify-between rounded-[5px] p-[5px] outline-offset-1 lg:p-[clamp(3px,0.45cqw,5px)] transition-[opacity,background-color,transform] duration-200 hover:z-10 hover:scale-[1.12] focus-visible:z-10 focus-visible:scale-[1.12]"
                 style={{
                   gridColumn: e.x,
                   gridRow: e.y,
@@ -364,17 +364,20 @@ export function PeriodicTable({ elements, lang }: { elements: TileElement[]; lan
                     : {}),
                 }}
               >
-                <span className="text-2xs leading-none font-medium" style={{ color: s.text }}>
+                <span
+                  className="text-2xs leading-none font-medium lg:text-[clamp(0.5rem,0.95cqw,0.625rem)]"
+                  style={{ color: s.text }}
+                >
                   {e.number}
                 </span>
                 <span
-                  className="stretch-semi text-center text-[clamp(0.95rem,1.55vw,1.4rem)] leading-none font-[720]"
+                  className="stretch-semi text-center text-[clamp(0.95rem,1.55vw,1.4rem)] leading-none font-[720] lg:text-[clamp(0.8rem,2.1cqw,1.4rem)]"
                   style={{ color: s.symbol }}
                 >
                   {e.symbol}
                 </span>
                 <span
-                  className="stretch-condensed truncate text-center text-[0.62rem] leading-none"
+                  className="stretch-condensed truncate text-center text-[0.62rem] leading-none lg:text-[clamp(0.45rem,0.85cqw,0.62rem)]"
                   style={{ color: s.text }}
                 >
                   {s.value}
@@ -474,46 +477,48 @@ function Inspector({
   ].join(", ");
 
   return (
-    <div
-      className="flex items-stretch gap-5 pr-2"
-      style={{ gridColumn: "3 / span 10", gridRow: "1 / span 3" }}
-      aria-live="polite"
-    >
-      <div className="relative aspect-square h-full shrink-0">
-        <Atom
-          key={el.number}
-          protons={el.protons}
-          neutrons={el.neutrons}
-          shells={el.shells}
-          compact
-          decay={
-            el.halfLifeSeconds != null && el.decayMode
-              ? { seconds: el.halfLifeSeconds, mode: el.decayMode as DecayMode }
-              : null
-          }
-          className="h-full w-full"
-          title={`${el.name}: ${counts}`}
-        />
-      </div>
-      <div className="flex min-w-0 flex-col justify-center gap-1.5 py-1">
-        <div className="flex items-baseline gap-3">
-          <span className="text-sm text-faint">{el.number}</span>
-          <span className="text-sm" style={{ color: mode === "category" ? cat.color : "var(--color-muted)" }}>
-            {modeLabel[mode]}
-          </span>
+    <div className="lg:relative" style={{ gridColumn: "3 / span 10", gridRow: "1 / span 3" }} aria-live="polite">
+      {/* Absolute on large screens, so the inspector never makes the first three rows taller than a tile. */}
+      <div className="flex h-full items-stretch gap-5 pr-2 lg:absolute lg:inset-0 lg:gap-[clamp(0.75rem,1.6cqw,1.25rem)]">
+        <div className="relative aspect-square h-full shrink-0">
+          <Atom
+            key={el.number}
+            protons={el.protons}
+            neutrons={el.neutrons}
+            shells={el.shells}
+            compact
+            decay={
+              el.halfLifeSeconds != null && el.decayMode
+                ? { seconds: el.halfLifeSeconds, mode: el.decayMode as DecayMode }
+                : null
+            }
+            className="h-full w-full"
+            title={`${el.name}: ${counts}`}
+          />
         </div>
-        <Link
-          href={localPath(lang, `/element/${el.slug}`)}
-          className="stretch-wide block truncate text-[clamp(1.6rem,2.6vw,2.4rem)] leading-[1.05] font-[780] tracking-tight hover:underline hover:decoration-2 hover:underline-offset-4"
-        >
-          {el.name}
-        </Link>
-        <p className="text-sm text-muted">{counts}</p>
-        <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-faint">
-          <span>{t.table.atomicMass(el.massText)}</span>
-          <ElectronConfig value={el.configurationShort} label={t.element.configAria(el.configurationShort)} />
-          {el.radioactive ? <span className="text-decay">{t.table.radioactive}</span> : null}
-        </p>
+        <div className="flex min-w-0 flex-col justify-center gap-1.5 py-1 lg:gap-[clamp(0.15rem,0.5cqw,0.375rem)]">
+          <div className="flex items-baseline gap-3">
+            <span className="text-sm lg:text-[clamp(0.75rem,1.15cqw,0.875rem)] text-faint">{el.number}</span>
+            <span
+              className="text-sm lg:text-[clamp(0.75rem,1.15cqw,0.875rem)]"
+              style={{ color: mode === "category" ? cat.color : "var(--color-muted)" }}
+            >
+              {modeLabel[mode]}
+            </span>
+          </div>
+          <Link
+            href={localPath(lang, `/element/${el.slug}`)}
+            className="stretch-wide block truncate text-[clamp(1.6rem,2.6vw,2.4rem)] leading-[1.05] font-[780] tracking-tight lg:text-[clamp(1.15rem,3.1cqw,2.4rem)] hover:underline hover:decoration-2 hover:underline-offset-4"
+          >
+            {el.name}
+          </Link>
+          <p className="text-sm lg:text-[clamp(0.75rem,1.15cqw,0.875rem)] text-muted">{counts}</p>
+          <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm lg:text-[clamp(0.75rem,1.15cqw,0.875rem)] text-faint">
+            <span>{t.table.atomicMass(el.massText)}</span>
+            <ElectronConfig value={el.configurationShort} label={t.element.configAria(el.configurationShort)} />
+            {el.radioactive ? <span className="text-decay">{t.table.radioactive}</span> : null}
+          </p>
+        </div>
       </div>
     </div>
   );

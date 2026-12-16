@@ -6,7 +6,7 @@ import { count, type Lang, localPath, NOUN } from "@/i18n/config";
 import { ui } from "@/i18n/ui";
 import { CATEGORY_BY_KEY, ELEMENTS, getElement } from "@/lib/elements";
 
-/** The element from episode 1, shown in the hero. */
+/** The element from the first episode, shown in the hero for good. */
 const FEATURED = "barium";
 
 export function landingMetadata(lang: Lang): Metadata {

@@ -191,6 +191,18 @@
 }
 
 /* Thin, quiet scrollbars for the horizontal table scroller on small screens. */
+/*
+ * On large screens the table scales to the window height, so the whole table
+ * is visible without scrolling. --table-chrome is everything above and below it
+ * (header, intro, controls, legend, hint); 1.92 is the table's width-to-height ratio.
+ */
+@media (min-width: 1024px) {
+  .periodic-grid {
+    --table-chrome: 380px;
+    max-width: max(620px, calc((100svh - var(--table-chrome)) * 1.92));
+  }
+}
+
 .table-scroller {
   scrollbar-width: thin;
   scrollbar-color: var(--color-line-strong) transparent;

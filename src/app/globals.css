@@ -71,19 +71,20 @@
 }
 
 /*
- * Element name on its page: as large as the design wants, but never wider than
- * the space beside the tile, so long names (Rutherfordium, Prazeodijum) fit on phones.
+ * Element name on its page: as large as the design wants, but never wider than the
+ * space beside the tile, so every name stays on one line (Chromium, Rutherfordium,
+ * Prazeodijum). --name-em is the name's measured width in em (src/data/nameWidths.ts);
+ * 100cqw is the space it sits in. The 0.97 leaves a hair of room for rounding.
  */
 .element-title {
-  font-size: min(
-    clamp(2.6rem, 6.2vw, 5.4rem),
-    calc((100cqw - clamp(4.6rem, 8vw, 6.4rem) - 1.5rem) / (var(--chars, 8) * 0.72))
-  );
+  white-space: nowrap;
+  font-size: min(clamp(2.6rem, 6.2vw, 5.4rem), calc(100cqw / var(--name-em, 8) * 0.97));
 }
 
 /* Previous / next element names at the foot of an element page, same idea. */
 .step-name {
-  font-size: min(1.5rem, calc(100cqw / (var(--chars, 8) * 0.66)));
+  white-space: nowrap;
+  font-size: min(1.5rem, calc(100cqw / var(--name-em, 8) * 0.97));
 }
 
 /* ---------- Atom animation ---------- */

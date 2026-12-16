@@ -19,6 +19,7 @@ import {
   isotopeName,
   SHELL_LETTERS,
 } from "@/lib/elements";
+import { nameEm } from "@/data/nameWidths";
 import { ORIGIN_TEXT, stabilityStory } from "@/lib/stability";
 import { stabilityPoints } from "@/lib/views";
 
@@ -113,12 +114,15 @@ export function ElementView({ slug, lang }: { slug: string; lang: Lang }) {
           <div className="@container mt-4">
             <div className="flex items-end gap-5">
               <Tile e={e} color={cat.color} lang={lang} />
-              <h1
-                className="element-title stretch-wide min-w-0 leading-[0.92] font-[800] tracking-[-0.025em] break-words"
-                style={{ ["--chars" as string]: tx.name.length }}
-              >
-                {tx.name}
-              </h1>
+              {/* The name takes the space beside the tile and is sized to fit it on one line. */}
+              <div className="@container min-w-0 flex-1">
+                <h1
+                  className="element-title stretch-wide leading-[0.92] font-[800] tracking-[-0.025em]"
+                  style={{ ["--name-em" as string]: nameEm(tx.name, "title") }}
+                >
+                  {tx.name}
+                </h1>
+              </div>
             </div>
           </div>
 
@@ -407,7 +411,7 @@ function BigStep({ el, dir, lang, t }: { el: ChemElement; dir: "prev" | "next"; 
       </span>
       <span
         className="step-name stretch-semi block font-[740] tracking-tight group-hover:underline group-hover:underline-offset-4"
-        style={{ ["--chars" as string]: el.text[lang].name.length }}
+        style={{ ["--name-em" as string]: nameEm(el.text[lang].name, "step") }}
       >
         {el.text[lang].name}
       </span>

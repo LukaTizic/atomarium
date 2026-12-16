@@ -32,6 +32,12 @@
     -webkit-text-size-adjust: 100%;
   }
 
+  /* Tailwind 4 gives buttons the default arrow; anything clickable should show the hand. */
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
   body {
     background: var(--color-ground);
     color: var(--color-paper);
@@ -200,6 +206,48 @@
   .periodic-grid {
     --table-chrome: 380px;
     max-width: max(620px, calc((100svh - var(--table-chrome)) * 1.92));
+  }
+}
+
+/* Loading indicator: one electron circling a small nucleus, sized to the text. */
+.orbit-spinner {
+  position: relative;
+  display: inline-block;
+  width: 0.95em;
+  height: 0.95em;
+  vertical-align: -0.12em;
+  border-radius: 9999px;
+  box-shadow: inset 0 0 0 1px var(--color-line-strong);
+  animation: orbit 0.9s linear infinite;
+}
+.orbit-spinner::before,
+.orbit-spinner::after {
+  content: "";
+  position: absolute;
+  border-radius: 9999px;
+}
+/* nucleus */
+.orbit-spinner::before {
+  inset: 34%;
+  background: var(--color-proton);
+}
+/* electron */
+.orbit-spinner::after {
+  top: -0.09em;
+  left: calc(50% - 0.12em);
+  width: 0.24em;
+  height: 0.24em;
+  background: var(--color-electron);
+  box-shadow: 0 0 6px var(--color-electron);
+}
+@media (prefers-reduced-motion: reduce) {
+  .orbit-spinner {
+    animation: spinner-pulse 1.2s ease-in-out infinite;
+  }
+}
+@keyframes spinner-pulse {
+  50% {
+    opacity: 0.4;
   }
 }
 

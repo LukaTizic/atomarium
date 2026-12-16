@@ -19,8 +19,10 @@ const en = {
     videos: "Videos",
     work: "Work with us",
     random: "Random element",
-    switchLabel: "Srpski",
-    switchAria: "Prikaži na srpskom",
+    homeShort: "Home",
+    menu: "Menu",
+    closeMenu: "Close menu",
+    language: "Language",
   },
   footer: {
     pigments:
@@ -251,8 +253,10 @@ const sr: UI = {
     videos: "Video",
     work: "Saradnja",
     random: "Nasumičan element",
-    switchLabel: "English",
-    switchAria: "View in English",
+    homeShort: "Početna",
+    menu: "Meni",
+    closeMenu: "Zatvori meni",
+    language: "Jezik",
   },
   footer: {
     pigments:

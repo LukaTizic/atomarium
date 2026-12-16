@@ -4,8 +4,8 @@ import "@fontsource-variable/source-serif-4/opsz.css";
 import "@/app/globals.css";
 import Link from "next/link";
 import { SocialList } from "@/components/ChannelSection";
-import { LanguageSwitch } from "@/components/LanguageSwitch";
 import { RandomElementLink } from "@/components/RandomElementLink";
+import { SiteMenu } from "@/components/SiteMenu";
 import { type Lang, LOCALE, localPath } from "@/i18n/config";
 import { ui } from "@/i18n/ui";
 import { SITE } from "@/lib/site";
@@ -53,7 +53,7 @@ export function SiteShell({ lang, children }: { lang: Lang; children: React.Reac
               {t.nav.work}
             </Link>
             <RandomElementLink lang={lang} label={t.nav.random} className="hidden hover:text-paper sm:inline" />
-            <LanguageSwitch lang={lang} label={t.nav.switchLabel} aria={t.nav.switchAria} />
+            <SiteMenu lang={lang} />
           </nav>
         </header>
         <main id="main" className="flex-1">

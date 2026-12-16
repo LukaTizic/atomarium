@@ -5,6 +5,7 @@ import { ChannelJsonLd, ChannelSection, contactLink } from "@/components/Channel
 import { count, type Lang, localPath, NOUN } from "@/i18n/config";
 import { ui } from "@/i18n/ui";
 import { CATEGORY_BY_KEY, ELEMENTS, getElement } from "@/lib/elements";
+import { SITE } from "@/lib/site";
 
 /** The element from the first episode, shown in the hero for good. */
 const FEATURED = "barium";
@@ -116,12 +117,25 @@ export function LandingView({ lang }: { lang: Lang }) {
               {t.workTitle}
             </h2>
             <p className="mt-4 max-w-[46ch] font-serif text-[1.08rem] leading-relaxed text-muted">{t.workIntro}</p>
-            <a
-              href={contact.href}
-              className="mt-7 inline-block rounded-full bg-paper px-6 py-3 font-semibold text-ground transition-colors hover:bg-electron"
-            >
-              {contact.label}
-            </a>
+            <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
+              <a
+                href={contact.href}
+                className="inline-block rounded-full bg-paper px-6 py-3 font-semibold text-ground transition-colors hover:bg-electron"
+              >
+                {contact.label}
+              </a>
+              {SITE.channel.contactEmail ? (
+                <a
+                  href={SITE.channel.instagramDm}
+                  className="text-muted underline decoration-line-strong underline-offset-4 hover:text-paper"
+                >
+                  {ui(lang).channel.workDmAlt}
+                </a>
+              ) : null}
+            </div>
+            {SITE.channel.contactEmail ? (
+              <p className="mt-3 text-sm text-faint">{SITE.channel.contactEmail}</p>
+            ) : null}
           </div>
           <dl className="grid content-start gap-y-7">
             {t.offers.map((offer) => (

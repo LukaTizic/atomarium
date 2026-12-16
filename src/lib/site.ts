@@ -25,7 +25,7 @@ export const SITE = {
       { id: "tiktok", label: "TikTok", url: "https://www.tiktok.com/@atomariumhq" },
     ] as SocialLink[],
     /** Where "Work with us" sends people. An email wins over the Instagram DM link when set. */
-    contactEmail: null as string | null,
+    contactEmail: "hello@atomariumhq.com" as string | null,
     instagramDm: "https://ig.me/m/atomariumhq",
   },
 };

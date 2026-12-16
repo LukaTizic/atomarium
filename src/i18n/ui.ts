@@ -40,6 +40,7 @@ const en = {
     strip: (handle: string) => `New science shorts every day on ${handle}.`,
     stripCta: "Watch them",
     workDm: "Message us on Instagram",
+    workDmAlt: "or message us on Instagram",
     workEmail: "Email us",
   },
   landing: {
@@ -274,6 +275,7 @@ const sr: UI = {
     strip: (handle: string) => `Svakog dana novi kratki videi o nauci na ${handle}.`,
     stripCta: "Pogledajte",
     workDm: "Pišite nam na Instagramu",
+    workDmAlt: "ili nam pišite na Instagramu",
     workEmail: "Pošaljite nam mejl",
   },
   landing: {

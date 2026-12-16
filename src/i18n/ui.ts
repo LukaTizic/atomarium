@@ -16,6 +16,7 @@ const en = {
     home: "Atomarium home",
     table: "Table",
     radioactivity: "Radioactivity",
+    videos: "Videos",
     random: "Random element",
     switchLabel: "Srpski",
     switchAria: "Prikaži na srpskom",
@@ -26,6 +27,21 @@ const en = {
     dataBefore: "Element data from",
     dataAfter: "(CC BY-SA 3.0). Half-lives are rounded; superheavy values are approximate.",
     builtBy: "Built by",
+    follow: "Follow Atomarium on",
+  },
+  channel: {
+    eyebrow: "Atomarium on video",
+    title: "A new science short every day",
+    intro:
+      "Atoms, space and how things are made, each explained in under a minute. Same elements, same curiosity, just in motion. Follow along wherever you watch.",
+    watchOn: (platform: string) => `Watch Atomarium on ${platform}`,
+    strip: (handle: string) => `New science shorts every day on ${handle}.`,
+    stripCta: "Watch them",
+    workTitle: "Work with us",
+    workBody:
+      "Brands, schools, museums and fellow creators: if you'd like to sponsor an episode or make something together, send us a message.",
+    workDm: "Message us on Instagram",
+    workEmail: "Email us",
   },
   home: {
     h1: "Every element, down to the last electron.",
@@ -203,6 +219,7 @@ const sr: UI = {
     home: "Atomarium, početna",
     table: "Tabela",
     radioactivity: "Radioaktivnost",
+    videos: "Video",
     random: "Nasumičan element",
     switchLabel: "English",
     switchAria: "View in English",
@@ -213,6 +230,21 @@ const sr: UI = {
     dataBefore: "Podaci o elementima:",
     dataAfter: "(CC BY-SA 3.0). Vremena poluraspada su zaokružena; vrednosti za superteške elemente su približne.",
     builtBy: "Napravio",
+    follow: "Pratite Atomarium:",
+  },
+  channel: {
+    eyebrow: "Atomarium u videu",
+    title: "Svakog dana novi kratki video o nauci",
+    intro:
+      "Atomi, svemir i kako nastaju stvari oko nas, svaka tema objašnjena za manje od minut. Isti elementi, ista radoznalost, samo u pokretu. Pratite nas tamo gde gledate.",
+    watchOn: (platform: string) => `Gledajte Atomarium na mreži ${platform}`,
+    strip: (handle: string) => `Svakog dana novi kratki videi o nauci na ${handle}.`,
+    stripCta: "Pogledajte",
+    workTitle: "Sarađujte sa nama",
+    workBody:
+      "Brendovi, škole, muzeji i drugi kreatori: ako želite da sponzorišete epizodu ili da napravimo nešto zajedno, pošaljite nam poruku.",
+    workDm: "Pišite nam na Instagramu",
+    workEmail: "Pošaljite nam mejl",
   },
   home: {
     h1: "Svaki element, do poslednjeg elektrona.",

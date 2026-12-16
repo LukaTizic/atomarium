@@ -48,6 +48,9 @@ export function SiteShell({ lang, children }: { lang: Lang; children: React.Reac
             <Link href={`${localPath(lang, "/")}#stability`} className="hidden hover:text-paper sm:inline">
               {t.nav.radioactivity}
             </Link>
+            <Link href={`${localPath(lang, "/")}#videos`} className="hidden hover:text-paper sm:inline">
+              {t.nav.videos}
+            </Link>
             <RandomElementLink lang={lang} label={t.nav.random} className="hover:text-paper" />
             <LanguageSwitch lang={lang} label={t.nav.switchLabel} aria={t.nav.switchAria} />
           </nav>
@@ -67,12 +70,25 @@ export function SiteShell({ lang, children }: { lang: Lang; children: React.Reac
               </a>{" "}
               {t.footer.dataAfter}
             </p>
-            <p className="md:text-right">
-              {t.footer.builtBy}{" "}
-              <a className="text-muted hover:text-paper" href={SITE.author.url}>
-                {SITE.author.name}
-              </a>
-            </p>
+            <div className="space-y-2 md:text-right">
+              <p>
+                {t.footer.follow}{" "}
+                {SITE.channel.links.map((link, i) => (
+                  <span key={link.id}>
+                    {i > 0 && " · "}
+                    <a className="text-muted hover:text-paper" href={link.url} rel="me">
+                      {link.label}
+                    </a>
+                  </span>
+                ))}
+              </p>
+              <p>
+                {t.footer.builtBy}{" "}
+                <a className="text-muted hover:text-paper" href={SITE.author.url}>
+                  {SITE.author.name}
+                </a>
+              </p>
+            </div>
           </div>
         </footer>
       </body>

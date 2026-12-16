@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Atom } from "@/components/Atom";
+import { ChannelJsonLd, ChannelSection, ChannelStrip } from "@/components/ChannelSection";
 import { PeriodicTable } from "@/components/PeriodicTable";
 import { StabilityChart } from "@/components/StabilityChart";
 import { DECAY_COPY, type DecayMode } from "@/data/nuclear";
@@ -30,9 +31,10 @@ export function HomeView({ lang }: { lang: Lang }) {
         <h1 className="stretch-wide max-w-[18ch] text-[clamp(2.3rem,4.6vw,4.1rem)] leading-[0.98] font-[800] tracking-[-0.02em] text-balance">
           {t.home.h1}
         </h1>
-        <p className="max-w-[48ch] font-serif text-[1.1rem] leading-relaxed text-muted lg:pb-1">
-          {t.home.intro}
-        </p>
+        <div className="lg:pb-1">
+          <p className="max-w-[48ch] font-serif text-[1.1rem] leading-relaxed text-muted">{t.home.intro}</p>
+          <ChannelStrip lang={lang} />
+        </div>
       </section>
 
       <section aria-label={t.home.tableLabel} className="scroll-mt-6">
@@ -99,6 +101,9 @@ export function HomeView({ lang }: { lang: Lang }) {
           {t.home.seeItAfter}
         </p>
       </section>
+
+      <ChannelSection lang={lang} />
+      <ChannelJsonLd />
     </div>
   );
 }

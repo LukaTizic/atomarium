@@ -10,6 +10,9 @@ import { type Lang, LOCALE, localPath } from "@/i18n/config";
 import { ui } from "@/i18n/ui";
 import { SITE } from "@/lib/site";
 
+/** Year shown in the footer copyright line (the year the site was last built). */
+const COPYRIGHT_YEAR = new Date().getFullYear();
+
 export function shellMetadata(lang: Lang): Metadata {
   const t = ui(lang);
   return {
@@ -76,10 +79,7 @@ export function SiteShell({ lang, children }: { lang: Lang; children: React.Reac
                 {t.footer.follow} <SocialList lang={lang} className="text-muted hover:text-paper" />
               </p>
               <p>
-                {t.footer.builtBy}{" "}
-                <a className="text-muted hover:text-paper" href={SITE.author.url}>
-                  {SITE.author.name}
-                </a>
+                © {COPYRIGHT_YEAR} {t.footer.team}
               </p>
             </div>
           </div>

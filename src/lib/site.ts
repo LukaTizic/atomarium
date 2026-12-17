@@ -12,8 +12,7 @@ export const SITE = {
   // atomariumhq.com redirects here; NEXT_PUBLIC_SITE_URL can override it.
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.atomariumhq.com",
   author: {
-    name: "Semperor",
-    url: "https://github.com/LukaTizic",
+    name: "Atomarium team",
   },
   repo: "https://github.com/LukaTizic/atomarium",
   /** The Atomarium video channel. Add or remove platforms here; the site updates everywhere. */

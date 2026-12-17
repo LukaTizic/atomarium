@@ -29,7 +29,7 @@ const en = {
       "Category colours are pigments and glasses made from elements: vermilion from mercury, cadmium orange, titanium white, verdigris from copper, Naples yellow from lead and antimony, cerulean from cobalt and tin, manganese violet, erbium glass and uranium glass.",
     dataBefore: "Element data from",
     dataAfter: "(CC BY-SA 3.0). Half-lives are rounded; superheavy values are approximate.",
-    builtBy: "Built by",
+    team: "Atomarium team",
     follow: "Follow Atomarium on",
   },
   channel: {
@@ -264,7 +264,7 @@ const sr: UI = {
       "Boje kategorija su pigmenti i stakla napravljeni od elemenata: cinober od žive, kadmijum narandžasta, titan bela, verdigri od bakra, napuljska žuta od olova i antimona, cerulean plava od kobalta i kalaja, manganova ljubičasta, erbijumovo staklo i uranijumsko staklo.",
     dataBefore: "Podaci o elementima:",
     dataAfter: "(CC BY-SA 3.0). Vremena poluraspada su zaokružena; vrednosti za superteške elemente su približne.",
-    builtBy: "Napravio",
+    team: "Atomarium tim",
     follow: "Pratite Atomarium na mrežama",
   },
   channel: {
